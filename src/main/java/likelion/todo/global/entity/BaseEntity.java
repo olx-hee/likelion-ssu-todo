@@ -1,4 +1,4 @@
-package likelion.todo.domain.global.entity;
+package likelion.todo.global.entity;
 
 
 import jakarta.persistence.Column;
