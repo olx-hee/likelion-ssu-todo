@@ -33,4 +33,18 @@ public class MemberService {
 
         return new MemberRegisterResponesDTO(member.getId());
     }
+
+    public Long login(MemberLoginRequestDTO req) {
+        // 1. DB에서 아이디로 회원 찾기
+        Member member = memberRepository.findByUsername(req.username())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "가입되지 않은 아이디입니다."));
+
+        // 2. 비밀번호가 맞는지 확인하기
+        if (!member.getPassword().equals(req.password())) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "비밀번호가 일치하지 않습니다.");
+        }
+
+        // 3. 아이디도 있고 비밀번호도 맞다면? 로그인 성공! (여기서는 임시로 Member ID를 반환합니다)
+        return member.getId();
+    }
 }
